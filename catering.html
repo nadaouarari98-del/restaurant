@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catering & Events - Luxe Restaurant</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">LUXE Restaurant</div>
+            <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="venue.html">Our Venue</a></li>
+                <li><a href="menu.html">Our Menu</a></li>
+                <li><a href="catering.html" class="active">Catering & Events</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>Catering & Events</h1>
+        <p>Elevate your celebration with exceptional cuisine and service</p>
+    </section>
+
+    <!-- Event Types -->
+    <section class="content-section">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 3rem;">Events We Specialize In</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">💼</div>
+                    <h3>Corporate Events</h3>
+                    <p>Meetings, conferences, product launches, and team celebrations</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💒</div>
+                    <h3>Weddings</h3>
+                    <p>From intimate ceremonies to grand receptions, we make your day perfect</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎂</div>
+                    <h3>Private Celebrations</h3>
+                    <p>Birthdays, anniversaries, retirement parties, and milestone events</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎓</div>
+                    <h3>Special Occasions</h3>
+                    <p>Graduations, holiday parties, fundraisers, and social gatherings</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catering Services -->
+    <section class="content-section" style="background: var(--light-color);">
+        <div class="container">
+            <div class="featured-content">
+                <div class="featured-image">
+                    <img src="https://images.unsplash.com/photo-1555244162-803834f70033?w=800&q=90" alt="Catering Service" style="width: 100%; height: 400px; object-fit: cover; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+                </div>
+                <div class="featured-text">
+                    <h2>Full-Service Catering</h2>
+                    <p>Our catering services bring the Luxe experience to any location. Whether at our venue or yours, we provide exceptional cuisine and impeccable service tailored to your event.</p>
+                    <ul class="feature-list">
+                        <li>Custom menu planning with our executive chef</li>
+                        <li>On-site and off-site catering available</li>
+                        <li>Professional service staff</li>
+                        <li>Full bar and beverage service</li>
+                        <li>Dietary accommodations (vegan, gluten-free, allergies)</li>
+                        <li>Event coordination and planning assistance</li>
+                        <li>Table settings and decor consultation</li>
+                        <li>Flexible pricing packages</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Form -->
+    <section class="form-section">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 1rem;">Request Event Information</h2>
+            <p style="text-align: center; color: var(--text-light); margin-bottom: 3rem;">Fill out the form below and our event coordinator will contact you within 24 hours</p>
+
+            <div class="form-container">
+                <form id="eventForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name *</label>
+                            <input type="text" id="firstName" name="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name *</label>
+                            <input type="text" id="lastName" name="lastName" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="eventType">Event Type *</label>
+                        <select id="eventType" name="eventType" required>
+                            <option value="">Select event type</option>
+                            <option value="corporate">Corporate Event</option>
+                            <option value="wedding">Wedding</option>
+                            <option value="birthday">Birthday Party</option>
+                            <option value="anniversary">Anniversary</option>
+                            <option value="graduation">Graduation</option>
+                            <option value="holiday">Holiday Party</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="eventDate">Preferred Event Date *</label>
+                            <input type="date" id="eventDate" name="eventDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="guestCount">Expected Guest Count *</label>
+                            <input type="number" id="guestCount" name="guestCount" min="10" max="300" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="venue">Venue Preference *</label>
+                        <select id="venue" name="venue" required>
+                            <option value="">Select venue option</option>
+                            <option value="onsite">At Luxe Restaurant</option>
+                            <option value="offsite">At My Location</option>
+                            <option value="flexible">Flexible/Not Sure</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="budget">Estimated Budget Range</label>
+                        <select id="budget" name="budget">
+                            <option value="">Select budget range</option>
+                            <option value="under5k">Under $5,000</option>
+                            <option value="5k-10k">$5,000 - $10,000</option>
+                            <option value="10k-20k">$10,000 - $20,000</option>
+                            <option value="20k-50k">$20,000 - $50,000</option>
+                            <option value="over50k">Over $50,000</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Tell Us About Your Event *</label>
+                        <textarea id="message" name="message" rows="5" required placeholder="Please describe your vision, any special requirements, dietary restrictions, or questions you have..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label style="display: flex; align-items: center; gap: 0.5rem; font-weight: normal;">
+                            <input type="checkbox" required>
+                            I agree to be contacted about my event inquiry *
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Request</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="services" style="background: white;">
+        <div class="container">
+            <h2>Why Choose Luxe for Your Event?</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">👨‍🍳</div>
+                    <h3>Expert Culinary Team</h3>
+                    <p>Award-winning chefs with decades of experience in fine dining and catering</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📋</div>
+                    <h3>Dedicated Coordinator</h3>
+                    <p>Your personal event coordinator manages every detail from start to finish</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎨</div>
+                    <h3>Customizable Packages</h3>
+                    <p>Flexible options tailored to your vision, style, and budget</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">⭐</div>
+                    <h3>Proven Track Record</h3>
+                    <p>Hundreds of successful events with consistently excellent reviews</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta">
+        <div class="container">
+            <h2>Let's Create Something Unforgettable</h2>
+            <p>Schedule a complimentary consultation and venue tour</p>
+            <a href="contact.html" class="btn btn-primary-light">Contact Us</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>LUXE Restaurant</h4>
+                    <p>Where culinary art meets exceptional hospitality</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="venue.html">Our Venue</a></li>
+                        <li><a href="menu.html">Our Menu</a></li>
+                        <li><a href="catering.html">Catering & Events</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <p>123 Gourmet Street<br>City, State 12345<br>Phone: (555) 123-4567<br>Email: info@luxerestaurant.com</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Hours</h4>
+                    <p>Mon-Thu: 5:00 PM - 10:00 PM<br>Fri-Sat: 5:00 PM - 11:00 PM<br>Sunday: 4:00 PM - 9:00 PM</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 LUXE Restaurant. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

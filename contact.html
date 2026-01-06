@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Luxe Restaurant</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">LUXE Restaurant</div>
+            <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="venue.html">Our Venue</a></li>
+                <li><a href="menu.html">Our Menu</a></li>
+                <li><a href="catering.html">Catering & Events</a></li>
+                <li><a href="contact.html" class="active">Contact Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>Contact Us</h1>
+        <p>We'd love to hear from you</p>
+    </section>
+
+    <!-- Contact Information -->
+    <section class="content-section" style="padding: 60px 0 40px;">
+        <div class="container">
+            <div class="services-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+                <div class="service-card">
+                    <div class="service-icon">📍</div>
+                    <h3>Visit Us</h3>
+                    <p>123 Gourmet Street<br>City, State 12345<br>United States</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📞</div>
+                    <h3>Call Us</h3>
+                    <p>Reservations: (555) 123-4567<br>Events: (555) 123-4568<br>Catering: (555) 123-4569</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">✉️</div>
+                    <h3>Email Us</h3>
+                    <p>General: info@luxerestaurant.com<br>Events: events@luxerestaurant.com<br>Careers: careers@luxerestaurant.com</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🕐</div>
+                    <h3>Hours</h3>
+                    <p>Mon-Thu: 5:00 PM - 10:00 PM<br>Fri-Sat: 5:00 PM - 11:00 PM<br>Sunday: 4:00 PM - 9:00 PM</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section class="form-section">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 1rem;">Send Us a Message</h2>
+            <p style="text-align: center; color: var(--text-light); margin-bottom: 3rem;">Have a question or ready to make a reservation? Fill out the form below</p>
+
+            <div class="form-container">
+                <form id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name *</label>
+                            <input type="text" id="firstName" name="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name *</label>
+                            <input type="text" id="lastName" name="lastName" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="inquiryType">Inquiry Type *</label>
+                        <select id="inquiryType" name="inquiryType" required>
+                            <option value="">Select inquiry type</option>
+                            <option value="reservation">Reservation</option>
+                            <option value="event">Event/Catering Inquiry</option>
+                            <option value="delivery">Delivery Order</option>
+                            <option value="feedback">Feedback</option>
+                            <option value="other">Other Question</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row" id="reservationFields" style="display: none;">
+                        <div class="form-group">
+                            <label for="reservationDate">Preferred Date</label>
+                            <input type="date" id="reservationDate" name="reservationDate">
+                        </div>
+                        <div class="form-group">
+                            <label for="partySize">Party Size</label>
+                            <input type="number" id="partySize" name="partySize" min="1" max="20">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" rows="6" required placeholder="Tell us how we can help you..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label style="display: flex; align-items: center; gap: 0.5rem; font-weight: normal;">
+                            <input type="checkbox" required>
+                            I agree to receive communications from Luxe Restaurant *
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="content-section" style="padding: 60px 0; background: var(--light-color);">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 2rem;">Find Us</h2>
+            <div style="width: 100%; height: 400px; border-radius: 10px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.1);">
+                <iframe
+                    src="https://www.openstreetmap.org/export/embed.html?bbox=-74.0060%2C40.7128%2C-73.9352%2C40.7589&amp;layer=mapnik&amp;marker=40.7359%2C-73.9706"
+                    style="border: none; width: 100%; height: 100%;"
+                    allowfullscreen
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+            <div style="margin-top: 2rem; text-align: center;">
+                <p style="color: var(--text-light); margin-bottom: 1rem;">Easy access from downtown with ample parking available</p>
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                    <div>🚇 Metro: Red Line - Gourmet Station (5 min walk)</div>
+                    <div>🅿️ Parking: Complimentary valet service</div>
+                    <div>♿ Accessibility: Fully wheelchair accessible</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="content-section">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 3rem;">Frequently Asked Questions</h2>
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div class="service-card" style="margin-bottom: 1.5rem; text-align: left;">
+                    <h3 style="font-size: 1.2rem; margin-bottom: 0.5rem;">Do you accept walk-ins?</h3>
+                    <p style="margin: 0;">Yes, we welcome walk-ins subject to availability. However, we highly recommend making a reservation to guarantee your table, especially on weekends.</p>
+                </div>
+
+                <div class="service-card" style="margin-bottom: 1.5rem; text-align: left;">
+                    <h3 style="font-size: 1.2rem; margin-bottom: 0.5rem;">What is your dress code?</h3>
+                    <p style="margin: 0;">We have a smart casual dress code. While we don't require formal attire, we ask that guests avoid athletic wear, beachwear, or overly casual clothing.</p>
+                </div>
+
+                <div class="service-card" style="margin-bottom: 1.5rem; text-align: left;">
+                    <h3 style="font-size: 1.2rem; margin-bottom: 0.5rem;">Do you offer delivery?</h3>
+                    <p style="margin: 0;">Yes, we offer delivery within a 5-mile radius through our own service and major delivery platforms. Contact us for details.</p>
+                </div>
+
+                <div class="service-card" style="margin-bottom: 1.5rem; text-align: left;">
+                    <h3 style="font-size: 1.2rem; margin-bottom: 0.5rem;">Can you accommodate dietary restrictions?</h3>
+                    <p style="margin: 0;">Absolutely! We can accommodate vegetarian, vegan, gluten-free, and most allergy requirements. Please inform us when making your reservation or placing your order.</p>
+                </div>
+
+                <div class="service-card" style="margin-bottom: 1.5rem; text-align: left;">
+                    <h3 style="font-size: 1.2rem; margin-bottom: 0.5rem;">Is there a private dining option?</h3>
+                    <p style="margin: 0;">Yes, we offer private dining rooms for groups of 10-80 guests. Contact our events team for more information and booking.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Experience Luxe?</h2>
+            <p>Call us now to make a reservation or book your event</p>
+            <a href="tel:5551234567" class="btn btn-primary-light">(555) 123-4567</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>LUXE Restaurant</h4>
+                    <p>Where culinary art meets exceptional hospitality</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="venue.html">Our Venue</a></li>
+                        <li><a href="menu.html">Our Menu</a></li>
+                        <li><a href="catering.html">Catering & Events</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <p>123 Gourmet Street<br>City, State 12345<br>Phone: (555) 123-4567<br>Email: info@luxerestaurant.com</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Hours</h4>
+                    <p>Mon-Thu: 5:00 PM - 10:00 PM<br>Fri-Sat: 5:00 PM - 11:00 PM<br>Sunday: 4:00 PM - 9:00 PM</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 LUXE Restaurant. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Show/hide reservation fields based on inquiry type
+        document.getElementById('inquiryType').addEventListener('change', function() {
+            const reservationFields = document.getElementById('reservationFields');
+            if (this.value === 'reservation') {
+                reservationFields.style.display = 'grid';
+                document.getElementById('reservationDate').required = true;
+                document.getElementById('partySize').required = true;
+            } else {
+                reservationFields.style.display = 'none';
+                document.getElementById('reservationDate').required = false;
+                document.getElementById('partySize').required = false;
+            }
+        });
+    </script>
+</body>
+</html>

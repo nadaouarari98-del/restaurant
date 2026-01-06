@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Task Manager Pro</title>
+
+    <!-- Bootstrap 5 -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* Custom styling */
+      :root {
+        --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        --success-gradient: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+        --danger-gradient: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+      }
+
+      body {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      .navbar {
+        background: white !important;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      }
+
+      .navbar-brand {
+        font-weight: 700;
+        color: #667eea !important;
+        font-size: 1.5rem;
+      }
+
+      .card {
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        overflow: hidden;
+      }
+
+      .card-header {
+        background: var(--primary-gradient) !important;
+        color: white !important;
+        font-weight: 600;
+        padding: 1rem 1.5rem;
+      }
+
+      .btn-primary {
+        background: var(--primary-gradient);
+        border: none;
+        font-weight: 600;
+        padding: 0.6rem 1.5rem;
+        transition: transform 0.2s;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+      }
+
+      .btn-outline-danger:hover {
+        transform: translateY(-2px);
+      }
+
+      /* Completed task styling */
+      .task-completed {
+        opacity: 0.7;
+        background: #f8f9fa;
+      }
+
+      .task-completed .task-title {
+        text-decoration: line-through;
+        color: #6c757d;
+      }
+
+      /* Hover feedback */
+      .task-row {
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .task-row:hover {
+        background: rgba(102, 126, 234, 0.05) !important;
+        transform: scale(1.01);
+      }
+
+      /* Counter badges */
+      .counter-badge {
+        background: var(--primary-gradient);
+        color: white;
+        padding: 0.3rem 0.8rem;
+        border-radius: 20px;
+        font-weight: 600;
+        margin-left: 0.5rem;
+      }
+
+      /* Empty state */
+      #emptyState {
+        padding: 3rem;
+        text-align: center;
+      }
+
+      #emptyState::before {
+        content: "📋";
+        display: block;
+        font-size: 4rem;
+        margin-bottom: 1rem;
+      }
+
+      /* Priority badges */
+      .badge {
+        padding: 0.4rem 0.8rem;
+        font-weight: 600;
+      }
+
+      /* Sidebar styling */
+      .list-group-item.active {
+        background: var(--primary-gradient);
+        border-color: transparent;
+      }
+
+      /* Form controls */
+      .form-control:focus,
+      .form-select:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+      }
+
+      /* Stats cards */
+      .stat-card {
+        background: white;
+        border-radius: 10px;
+        padding: 1rem;
+        margin-bottom: 1rem;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      }
+
+      .stat-number {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #667eea;
+      }
+
+      /* Animation */
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .task-row {
+        animation: slideIn 0.3s ease;
+      }
+
+      /* Action buttons */
+      .btn-group-sm .btn {
+        transition: all 0.2s;
+      }
+
+      .btn-group-sm .btn:hover {
+        transform: scale(1.1);
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Header / Navbar -->
+    <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+      <div class="container-fluid">
+        <button
+          class="btn btn-outline-secondary d-lg-none me-2"
+          type="button"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#sidebar"
+          aria-controls="sidebar"
+        >
+          ☰ Menu
+        </button>
+
+        <a class="navbar-brand fw-bold" href="#">📝 Task Manager Pro</a>
+
+        <div class="ms-auto d-flex align-items-center gap-2">
+          <span class="d-none d-md-inline">
+            <span class="counter-badge">Total: <strong id="countTotal">0</strong></span>
+            <span class="counter-badge" style="background: var(--success-gradient)">Done: <strong id="countDone">0</strong></span>
+            <span class="counter-badge" style="background: var(--danger-gradient)">Pending: <strong id="countPending">0</strong></span>
+          </span>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container-fluid">
+      <div class="row">
+        <!-- Sidebar -->
+        <div
+          class="offcanvas-lg offcanvas-start bg-white border-end"
+          tabindex="-1"
+          id="sidebar"
+          aria-labelledby="sidebarLabel"
+          style="width: 280px;"
+        >
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="sidebarLabel">📊 Dashboard</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="offcanvas"
+              data-bs-target="#sidebar"
+              aria-label="Close"
+            ></button>
+          </div>
+
+          <div class="offcanvas-body">
+            <!-- Stats Cards Mobile -->
+            <div class="d-lg-none mb-3">
+              <div class="stat-card">
+                <div class="stat-number" id="countTotalMobile">0</div>
+                <div class="text-muted">Total Tasks</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-number text-success" id="countDoneMobile">0</div>
+                <div class="text-muted">Completed</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-number text-danger" id="countPendingMobile">0</div>
+                <div class="text-muted">Pending</div>
+              </div>
+            </div>
+
+            <div class="list-group">
+              <div class="list-group-item">
+                <div class="fw-semibold">🔍 Filters</div>
+                <div class="small text-muted">Show tasks by status</div>
+              </div>
+
+              <button class="list-group-item list-group-item-action active" data-filter="all">
+                📌 All tasks
+              </button>
+              <button class="list-group-item list-group-item-action" data-filter="pending">
+                ⏳ Pending
+              </button>
+              <button class="list-group-item list-group-item-action" data-filter="completed">
+                ✅ Completed
+              </button>
+
+              <div class="list-group-item mt-3">
+                <div class="fw-semibold">📊 Sort</div>
+                <div class="small text-muted">Order tasks</div>
+              </div>
+
+              <button class="list-group-item list-group-item-action" data-sort="dueDateAsc">
+                📅 Due date (earliest first)
+              </button>
+              <button class="list-group-item list-group-item-action" data-sort="priorityDesc">
+                🔥 Priority (High → Low)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main content -->
+        <main class="col-lg-9 col-xl-10 px-3 px-lg-4 py-4">
+          <!-- Add Task Form -->
+          <div class="card shadow-sm mb-4">
+            <div class="card-header">
+              <strong>➕ Add a New Task</strong>
+            </div>
+
+            <div class="card-body">
+              <form id="taskForm" class="row g-3">
+                <div class="col-12 col-lg-6">
+                  <label for="titleInput" class="form-label">📝 Task title</label>
+                  <input
+                    id="titleInput"
+                    type="text"
+                    class="form-control"
+                    placeholder="e.g., Finish Bootstrap assignment"
+                    required
+                    maxlength="120"
+                  />
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-3">
+                  <label for="dateInput" class="form-label">📅 Due date</label>
+                  <input id="dateInput" type="date" class="form-control" />
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-3">
+                  <label for="priorityInput" class="form-label">🔥 Priority</label>
+                  <select id="priorityInput" class="form-select">
+                    <option value="Low">Low</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="High">High</option>
+                  </select>
+                </div>
+
+                <div class="col-12 d-flex flex-wrap gap-2 align-items-center">
+                  <button type="submit" class="btn btn-primary">➕ Add Task</button>
+                  <button type="button" id="clearAllBtn" class="btn btn-outline-danger">
+                    🗑️ Clear All
+                  </button>
+
+                  <!-- Search -->
+                  <div class="ms-auto w-100 w-md-auto" style="min-width: 240px">
+                    <input
+                      id="searchInput"
+                      type="search"
+                      class="form-control"
+                      placeholder="🔍 Search by title..."
+                    />
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Task List -->
+          <div class="card shadow-sm">
+            <div class="card-header d-flex flex-wrap gap-2 align-items-center">
+              <strong class="me-auto">📋 Task List</strong>
+
+              <!-- Compact filter/sort for small screens -->
+              <div class="d-flex gap-2 d-lg-none">
+                <select id="filterSelect" class="form-select form-select-sm">
+                  <option value="all">All</option>
+                  <option value="pending">Pending</option>
+                  <option value="completed">Completed</option>
+                </select>
+
+                <select id="sortSelect" class="form-select form-select-sm">
+                  <option value="dueDateAsc">Due date</option>
+                  <option value="priorityDesc">Priority</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <div id="emptyState" class="text-muted py-5 d-none">
+                <strong>No tasks yet. Add one above to get started!</strong>
+              </div>
+
+              <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                  <thead>
+                    <tr class="text-muted small">
+                      <th style="width: 42%">Task</th>
+                      <th style="width: 18%">Due Date</th>
+                      <th style="width: 14%">Priority</th>
+                      <th style="width: 14%">Status</th>
+                      <th class="text-end" style="width: 12%">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="taskTbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      /**
+       * Task Manager Pro
+       */
+
+      // ---------- Storage ----------
+      const STORAGE_KEY = "task_manager_pro_v1";
+
+      function loadTasks() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+          return parsed
+            .filter((t) => t && typeof t.id === "string" && typeof t.title === "string")
+            .map((t) => ({
+              id: t.id,
+              title: t.title,
+              dueDate: typeof t.dueDate === "string" ? t.dueDate : "",
+              priority: ["Low", "Medium", "High"].includes(t.priority) ? t.priority : "Medium",
+              completed: Boolean(t.completed),
+              createdAt: typeof t.createdAt === "number" ? t.createdAt : Date.now(),
+            }));
+        } catch (e) {
+          console.warn("Failed to load tasks:", e);
+          return [];
+        }
+      }
+
+      function saveTasks() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+        } catch (e) {
+          console.warn("Failed to save tasks:", e);
+        }
+      }
+
+      // ---------- State ----------
+      let tasks = loadTasks();
+      let filterMode = "all";
+      let sortMode = "dueDateAsc";
+      let searchQuery = "";
+
+      const PRIORITY_RANK = { Low: 1, Medium: 2, High: 3 };
+
+      // ---------- Elements ----------
+      const taskForm = document.getElementById("taskForm");
+      const titleInput = document.getElementById("titleInput");
+      const dateInput = document.getElementById("dateInput");
+      const priorityInput = document.getElementById("priorityInput");
+      const clearAllBtn = document.getElementById("clearAllBtn");
+
+      const searchInput = document.getElementById("searchInput");
+      const emptyState = document.getElementById("emptyState");
+      const taskTbody = document.getElementById("taskTbody");
+
+      const countTotal = document.getElementById("countTotal");
+      const countDone = document.getElementById("countDone");
+      const countPending = document.getElementById("countPending");
+
+      const countTotalMobile = document.getElementById("countTotalMobile");
+      const countDoneMobile = document.getElementById("countDoneMobile");
+      const countPendingMobile = document.getElementById("countPendingMobile");
+
+      const filterButtons = document.querySelectorAll("[data-filter]");
+      const sortButtons = document.querySelectorAll("[data-sort]");
+
+      const filterSelect = document.getElementById("filterSelect");
+      const sortSelect = document.getElementById("sortSelect");
+
+      // ---------- Events ----------
+      taskForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const title = titleInput.value.trim();
+        const dueDate = dateInput.value;
+        const priority = priorityInput.value;
+
+        if (!title) return;
+
+        tasks.unshift({
+          id: crypto.randomUUID(),
+          title,
+          dueDate,
+          priority,
+          completed: false,
+          createdAt: Date.now(),
+        });
+
+        saveTasks();
+        taskForm.reset();
+        priorityInput.value = "Medium";
+        titleInput.focus();
+        render();
+      });
+
+      clearAllBtn.addEventListener("click", () => {
+        if (!tasks.length) return;
+        const ok = confirm("Clear all tasks? This cannot be undone.");
+        if (!ok) return;
+        tasks = [];
+        saveTasks();
+        render();
+      });
+
+      searchInput.addEventListener("input", () => {
+        searchQuery = searchInput.value.trim().toLowerCase();
+        render();
+      });
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterMode = btn.dataset.filter;
+          filterButtons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          if (filterSelect) filterSelect.value = filterMode;
+          render();
+        });
+      });
+
+      sortButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          sortMode = btn.dataset.sort;
+          sortButtons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          if (sortSelect) sortSelect.value = sortMode;
+          render();
+        });
+      });
+
+      if (filterSelect) {
+        filterSelect.addEventListener("change", () => {
+          filterMode = filterSelect.value;
+          filterButtons.forEach((b) => b.classList.toggle("active", b.dataset.filter === filterMode));
+          render();
+        });
+      }
+
+      if (sortSelect) {
+        sortSelect.addEventListener("change", () => {
+          sortMode = sortSelect.value;
+          sortButtons.forEach((b) => b.classList.toggle("active", b.dataset.sort === sortMode));
+          render();
+        });
+      }
+
+      taskTbody.addEventListener("click", (e) => {
+        const row = e.target.closest("tr[data-task-id]");
+        if (!row) return;
+        const id = row.dataset.taskId;
+
+        if (e.target.closest("[data-action='toggle']")) {
+          toggleCompleted(id);
+          return;
+        }
+        if (e.target.closest("[data-action='delete']")) {
+          deleteTask(id);
+          return;
+        }
+      });
+
+      // ---------- Actions ----------
+      function toggleCompleted(id) {
+        const t = tasks.find((x) => x.id === id);
+        if (!t) return;
+        t.completed = !t.completed;
+        saveTasks();
+        render();
+      }
+
+      function deleteTask(id) {
+        tasks = tasks.filter((x) => x.id !== id);
+        saveTasks();
+        render();
+      }
+
+      // ---------- Render ----------
+      function render() {
+        const total = tasks.length;
+        const done = tasks.filter((t) => t.completed).length;
+
+        countTotal.textContent = total;
+        countDone.textContent = done;
+        countPending.textContent = total - done;
+
+        if (countTotalMobile) countTotalMobile.textContent = total;
+        if (countDoneMobile) countDoneMobile.textContent = done;
+        if (countPendingMobile) countPendingMobile.textContent = total - done;
+
+        const visible = getVisibleTasks();
+        emptyState.classList.toggle("d-none", total !== 0);
+
+        taskTbody.innerHTML = visible.map(renderRow).join("");
+      }
+
+      function getVisibleTasks() {
+        let list = [...tasks];
+
+        if (filterMode === "completed") list = list.filter((t) => t.completed);
+        if (filterMode === "pending") list = list.filter((t) => !t.completed);
+
+        if (searchQuery) {
+          list = list.filter((t) => t.title.toLowerCase().includes(searchQuery));
+        }
+
+        if (sortMode === "dueDateAsc") {
+          list.sort((a, b) => {
+            const aHas = !!a.dueDate;
+            const bHas = !!b.dueDate;
+            if (!aHas && !bHas) return b.createdAt - a.createdAt;
+            if (!aHas) return 1;
+            if (!bHas) return -1;
+            return a.dueDate.localeCompare(b.dueDate);
+          });
+        } else if (sortMode === "priorityDesc") {
+          list.sort((a, b) => {
+            const diff = (PRIORITY_RANK[b.priority] || 0) - (PRIORITY_RANK[a.priority] || 0);
+            if (diff !== 0) return diff;
+            const aDue = a.dueDate || "9999-12-31";
+            const bDue = b.dueDate || "9999-12-31";
+            const dueDiff = aDue.localeCompare(bDue);
+            if (dueDiff !== 0) return dueDiff;
+            return b.createdAt - a.createdAt;
+          });
+        }
+
+        return list;
+      }
+
+      function renderRow(task) {
+        const due = task.dueDate ? formatDate(task.dueDate) : "<span class='text-muted'>—</span>";
+        const priorityBadge = priorityToBadge(task.priority);
+        const statusBadge = task.completed
+          ? `<span class="badge bg-success">✅ Done</span>`
+          : `<span class="badge bg-warning text-dark">⏳ Pending</span>`;
+
+        const completedClass = task.completed ? "task-completed" : "";
+
+        return `
+          <tr class="task-row ${completedClass}" data-task-id="${escapeHtml(task.id)}">
+            <td>
+              <div class="fw-semibold task-title">${escapeHtml(task.title)}</div>
+              <div class="small text-muted">Created: ${new Date(task.createdAt).toLocaleDateString()}</div>
+            </td>
+            <td>${due}</td>
+            <td>${priorityBadge}</td>
+            <td>${statusBadge}</td>
+            <td class="text-end">
+              <div class="btn-group btn-group-sm" role="group">
+                <button type="button" class="btn btn-outline-success" data-action="toggle" title="Toggle completion">
+                  ${task.completed ? '↩️' : '✅'}
+                </button>
+                <button type="button" class="btn btn-outline-danger" data-action="delete" title="Delete task">
+                  🗑️
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }
+
+      function priorityToBadge(priority) {
+        if (priority === "High") return `<span class="badge bg-danger">🔥 High</span>`;
+        if (priority === "Medium") return `<span class="badge bg-warning text-dark">⚡ Medium</span>`;
+        return `<span class="badge bg-info text-dark">📌 Low</span>`;
+      }
+
+      function formatDate(yyyyMmDd) {
+        const [y, m, d] = yyyyMmDd.split("-").map(Number);
+        const dt = new Date(Date.UTC(y, m - 1, d));
+        return dt.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "2-digit" });
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#039;");
+      }
+
+      sortButtons.forEach((b) => b.classList.toggle("active", b.dataset.sort === sortMode));
+      filterButtons.forEach((b) => b.classList.toggle("active", b.dataset.filter === filterMode));
+
+      if (filterSelect) filterSelect.value = filterMode;
+      if (sortSelect) sortSelect.value = sortMode;
+
+      render();
+    </script>
+  </body>
+</html>
